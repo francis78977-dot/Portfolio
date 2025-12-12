@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Portfolio (Light Mode)</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use Inter font and custom colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    // --- New Light Mode 3-Color Palette ---
+                    colors: {
+                        'bg-main': '#FFFFFF', // Pure White background
+                        'text-dark': '#1A202C', // Near Black text (Slate)
+                        'accent-primary': '#3B82F6', // Professional Blue Blue Accent
+                        'card-bg': '#F7FAFC', // Very Light Gray for card backgrounds
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base color setup for the light look */
+        body {
+    /* Gradient background using real color codes */
+    background: linear-gradient(135deg, #f8fafc, #3b82f6); /* Replace with your colors */
+    color: #111827; /* Replace with text-dark */
+    min-height: 100vh;
+}
+
+/* Scrollbar styling */
+body::-webkit-scrollbar {
+    width: 6px;
+}
+body::-webkit-scrollbar-track {
+    background: #ffffff; /* card-bg */
+}
+body::-webkit-scrollbar-thumb {
+    background-color: #3b82f6; /* accent-primary */
+    border-radius: 3px;
+}
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Basic styling for the links */
+/* Basic styling for the links */
+.nav-link {
+    color: #333; /* Dark text color */
+    padding: 0.25rem 0.75rem; /* Padding for links */
+    font-weight: 500; /* Medium weight for links */
+    font-size: 1rem; /* Default font size */
+    text-decoration: none; /* Remove underline */
+    transition: all 0.3s ease; /* Smooth transition */
+}
+
+/* Hover effect for all navigation links */
+.nav-link:hover {
+    color: #f39c12; /* Accent color on hover */
+    text-decoration: underline; /* Underline effect on hover */
+}
+
+/* Active effect for navigation links (pressed effect) */
+.nav-link.active {
+    color: #d35400; /* Darker accent color on active */
+    background-color: #f39c12; /* Accent color as background */
+    border-radius: 0.375rem; /* Rounded corners */
+    padding: 0.25rem 0.75rem; /* Padding for the active tab */
+    transform: scale(1.05); /* Slight zoom effect on active tab */
+}
+
+/* Active effect for navigation links (hovered active tab) */
+.nav-link.active:hover {
+    background-color: #e67e22; /* Slightly darker background on hover */
+    color: white; /* Text color changes to white */
+    transform: scale(1.05); /* Slight zoom effect */
+}
+
+
+/* Styling for the Contact Me button */
+.contact-btn {
+    background-color: transparent; /* Default background */
+    border: 2px solid #f39c12; /* Border with accent color */
+    color: #f39c12; /* Text color */
+    padding: 0.75rem 1rem; /* Padding for the button */
+    font-weight: 600; /* Bold font weight */
+    font-size: 0.875rem; /* Slightly smaller font */
+    border-radius: 0.375rem; /* Rounded corners */
+    text-transform: uppercase; /* Uppercase text */
+    transition: all 0.3s ease; /* Smooth transition */
+}
+
+/* Hover effect for the Contact Me button */
+.contact-btn:hover {
+    background-color: #f39c12; /* Background color changes to accent */
+    color: #fff; /* Text changes to white */
+    transform: scale(1.05); /* Slight zoom effect */
+}
+
+/* Active effect for the Contact Me button */
+.contact-btn:active {
+    background-color: #e67e22; /* Slightly darker background on active */
+    color: #fff; /* Keep the text white */
+    transform: scale(0.98); /* Slightly shrink the button on press */
+}
+
+/* Optional: Focus effect for accessibility */
+.nav-link:focus, .contact-btn:focus {
+    outline: none; /* Remove default focus outline */
+    box-shadow: 0 0 0 2px #f39c12; /* Add custom focus shadow */
+}
+
+
+        /* Removed dark mode glow, focusing on high contrast */
+    </style>
+</head>
+
+<body class="font-sans">
+    <!-- Image Popup Modal -->
+<div id="imageModal" class="fixed inset-0 bg-black/70 flex items-center justify-center hidden z-50">
+    <img id="modalImage" src="" class="max-w-3xl max-h-[90vh] rounded-lg shadow-2xl cursor-pointer" />
+</div>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-bg-main/95 backdrop-blur-sm shadow-md border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-extrabold text-accent-primary transition duration-300">
+                Francis Minguito
+            </a>
+            <nav class="space-x-4 flex items-center">
+                <!-- About Link -->
+                <a href="#about" class="nav-link">About</a>
+                
+                <!-- Skills Link -->
+                <a href="#skills" class="nav-link">Skills</a>
+                
+                <!-- Projects Link -->
+                <a href="#projects" class="nav-link">Projects</a>
+                
+                <!-- Contact Me Button -->
+                <a href="#contact" class="contact-btn">Contact Me</a>
+            </nav>
+
+
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <!-- 1. Hero Section (Updated to include an image on the right) -->
+        <section id="home" class="py-24 md:py-40 flex items-center min-h-[90vh]">
+            <div class="grid md:grid-cols-12 gap-12 items-center w-full">
+                <!-- Right Column (Image - appears first on mobile via order-first) -->
+                <div class="md:col-span-5 flex justify-center order-first md:order-none mb-10 md:mb-0">
+                    <img src="unnamed-removebg-preview.png " 
+                         alt="Your Professional Photo Placeholder" 
+                         class="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full shadow-2xl border-4 border-accent-primary/50 transition duration-500 hover:scale-[1.05]" style="position: sticky;" 
+                    />
+                </div>
+                
+                <!-- Left Column (Text Content) -->
+                <div class="md:col-span-7 text-center md:text-left space-y-6">
+                    <p class="text-lg text-accent-primary font-medium tracking-widest uppercase">Hello, I'm</p>
+                    <h1 class="text-6xl sm:text-7xl font-extrabold leading-tight text-text-dark">
+                        Francis Minguito
+                    </h1>
+                    <h2 id="typing-effect" class="text-xl sm:text-2xl text-text-dark/80 font-light max-w-xl mx-auto md:mx-0">
+                    </h2>
+
+                    <p class="text-text-dark/60 text-lg max-w-xl mx-auto md:mx-0 pt-4">
+                        Based in Tungod, Inabanga, Bohol, I specialize in reliable web development and blending software solutions with physical computing.
+                    </p>
+                    <div class="pt-8">
+                        <a href="#projects" class="inline-block bg-accent-primary text-white text-lg font-semibold py-3 px-8 rounded-lg shadow-xl shadow-accent-primary/30 hover:shadow-accent-primary/50 transition duration-300 transform hover:scale-105">
+                            View My Work
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Me Section -->
+        <section id="about" class="py-20 md:py-28 border-t border-gray-100">
+            <h2 class="text-4xl font-bold text-center mb-16 text-text-dark">
+                About <span class="text-accent-primary">Me</span>
+            </h2>
+            <div class="grid md:grid-cols-12 gap-10 items-center">
+                <div class="md:col-span-8 space-y-6 text-lg text-text-dark/80">
+                    <p>
+                        I am a dedicated **Full-Stack Developer** with **1 year of professional experience** in delivering robust web applications. My expertise is rooted in the classic, powerful stack of **HTML, CSS, JavaScript** for the client-side, complemented by **PHP and MySQL** for efficient server-side processing and data management.
+                    </p>
+                    <p>
+                        My passion extends beyond the screen, integrating software with hardware. This ability led to my **champion-level success in competitions** with innovative IoT projects. I thrive on creating tangible, impactful solutions, from enterprise systems to localized hardware innovations.
+                    </p>
+                    <!-- Skills list -->
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <span class="px-3 py-1 bg-card-bg border border-accent-primary/50 rounded-lg text-sm font-mono text-accent-primary">PHP Backend</span>
+                        <span class="px-3 py-1 bg-card-bg border border-accent-primary/50 rounded-lg text-sm font-mono text-text-dark">MySQL Database</span>
+                        <span class="px-3 py-1 bg-card-bg border border-accent-primary/50 rounded-lg text-sm font-mono text-text-dark">JavaScript</span>
+                        <span class="px-3 py-1 bg-card-bg border border-accent-primary/50 rounded-lg text-sm font-mono text-text-dark">IoT & Arduino</span>
+                        <span class="px-3 py-1 bg-card-bg border border-accent-primary/50 rounded-lg text-sm font-mono text-text-dark">API Development</span>
+                    </div>
+                </div>
+                <!-- Mini-Bio Card -->
+                <div class="md:col-span-4 bg-card-bg p-6 rounded-xl shadow-lg border border-gray-200">
+                    <h3 class="text-xl font-semibold mb-4 text-accent-primary">Key Details</h3>
+                    <ul class="space-y-4 text-sm text-text-dark/90">
+                        <li class="flex justify-between">
+                            <span class="font-medium text-text-dark/60">Location:</span>
+                            <span class="text-text-dark">Tungod, Inabanga, Bohol</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="font-medium text-text-dark/60">Experience:</span>
+                            <span class="text-text-dark">1 Year Full-Stack</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="font-medium text-text-dark/60">Birthday:</span>
+                            <span class="text-text-dark">July 3, 2002</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="font-medium text-text-dark/60">Course:</span>
+                            <span class="text-text-dark">BSIS</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="font-medium text-text-dark/60">Email:</span>
+                            <span class="text-text-dark">francis78977@gmail.com</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="font-medium text-text-dark/60">Focus:</span>
+                            <span class="text-text-dark">PHP/MySQL/JS</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Skills Section -->
+        <section id="skills" class="py-20 md:py-28 border-t border-gray-100">
+            <h2 class="text-4xl font-bold text-center mb-16 text-text-dark">
+                My <span class="text-accent-primary">Skills</span> & Expertise
+            </h2>
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Skill Category 1: Backend & Database -->
+                <div class="bg-card-bg p-8 rounded-xl shadow-lg border border-gray-200">
+                    <h3 class="text-2xl font-bold text-accent-primary mb-4">Backend & Data</h3>
+                    <p class="text-text-dark/80 mb-6">Expertise in server-side logic and scalable database management.</p>
+                    <ul class="space-y-3 text-text-dark/90">
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent-primary">✓</span>
+                            <span>**PHP**: 1 Year Experience, MVC Patterns</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent-primary">✓</span>
+                            <span>**MySQL**: Schema Design, Optimization</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent-primary">✓</span>
+                            <span>**API Design**: RESTful Services (JSON/XML)</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent-primary">✓</span>
+                            <span>**Version Control**: Git & GitHub Workflow</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Skill Category 2: Frontend & UI/UX -->
+                <div class="bg-card-bg p-8 rounded-xl shadow-lg border border-gray-200">
+                    <h3 class="text-2xl font-bold text-accent-primary mb-4">Frontend & Design</h3>
+                    <p class="text-text-dark/80 mb-6">Building clean, accessible, and responsive user interfaces.</p>
+                    <ul class="space-y-3 text-text-dark/90">
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent-primary">✓</span>
+                            <span>**JavaScript**: ES6+, DOM Manipulation</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent-primary">✓</span>
+                            <span>**HTML5 & CSS3**: Semantic Markup</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent-primary">✓</span>
+                            <span>**Tailwind CSS**: Utility-First Styling</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent-primary">✓</span>
+                            <span>**Responsive Design**: Mobile-First Approach</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Skill Category 3: Hardware & Emerging Tech -->
+                <div class="bg-card-bg p-8 rounded-xl shadow-lg border border-gray-200">
+                    <h3 class="text-2xl font-bold text-accent-primary mb-4">IoT & Hardware</h3>
+                    <p class="text-text-dark/80 mb-6">Blending software development with physical computing and real-world data.</p>
+                    <ul class="space-y-3 text-text-dark/90">
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent-primary">✓</span>
+                            <span>**Arduino/ESP32**: Microcontroller Programming</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent-primary">✓</span>
+                            <span>**C/C++**: Embedded Systems Logic</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent-primary">✓</span>
+                            <span>**Sensor Integration**: Data Acquisition (Water Level, Proximity)</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent-primary">✓</span>
+                            <span>**Web Connectivity**: HTTP/MQTT Protocols</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 4. Projects Section -->
+        <section id="projects" class="py-20 md:py-28 border-t border-gray-100">
+            <h2 class="text-4xl font-bold text-center mb-16 text-text-dark">
+                Featured <span class="text-accent-primary">Projects</span>
+            </h2>
+
+            <div class="space-y-16">
+                <!-- Project 1: Island Booking System -->
+                <div class="grid md:grid-cols-12 gap-8 items-center bg-card-bg p-8 rounded-xl shadow-xl transition duration-500 hover:shadow-accent-primary/20 border border-gray-200 hover:border-accent-primary/30">
+                    <div class="md:col-span-7 space-y-4 order-2 md:order-1">
+                        <p class="text-sm font-semibold uppercase tracking-wider text-accent-primary">Web Application</p>
+                        <h3 class="text-3xl font-bold text-text-dark">Island Booking System</h3>
+                        <p class="text-text-dark/80 text-lg">
+                            A robust, full-stack platform built for the Bohol tourism sector to manage tours and accommodations. The system provides secure user and admin interfaces, real-time availability checking, and data-driven reporting, all powered by **PHP and MySQL**.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <span class="px-3 py-1 bg-accent-primary text-white rounded-full text-xs font-semibold">PHP</span>
+                            <span class="px-3 py-1 bg-gray-200 text-text-dark rounded-full text-xs font-medium">MySQL</span>
+                            <span class="px-3 py-1 bg-gray-200 text-text-dark rounded-full text-xs font-medium">JavaScript</span>
+                            <span class="px-3 py-1 bg-gray-200 text-text-dark rounded-full text-xs font-medium">HTML/CSS</span>
+                        </div>
+                        <div class="flex space-x-6 pt-4">
+                            <a href="https://birawcbooking.page.gd/" class="text-accent-primary hover:text-text-dark font-medium transition duration-300 flex items-center">
+                                View Project
+                            </a>
+                        </div>
+                    </div>
+                   <div class="md:col-span-5 order-1 md:order-2">
+    <img src="Untitled.png" 
+         alt="Island Booking System Screenshot" 
+         class="rounded-lg shadow-xl w-full h-[300px] object-cover transition duration-500 hover:scale-[1.02] border border-gray-300 popup-image" />
+</div>
+
+                </div>
+
+                <!-- Project 2: IoT/Arduino Innovations -->
+                <div class="grid md:grid-cols-12 gap-8 items-center bg-card-bg p-8 rounded-xl shadow-xl transition duration-500 hover:shadow-accent-primary/20 border border-gray-200 hover:border-accent-primary/30">
+                    <div class="md:col-span-5">
+                        <img src="IMG_20251212_094843_271.jpg" alt="IoT Project Screenshot" class="rounded-lg shadow-xl w-full transition duration-500 hover:scale-[1.02] border border-gray-300 popup-image" />
+
+                    </div>
+                    <div class="md:col-span-7 space-y-4">
+                        <p class="text-sm font-semibold uppercase tracking-wider text-accent-primary">IoT & Hardware</p>
+                        <h3 class="text-3xl font-bold text-text-dark">Champion IoT Innovations</h3>
+                        <p class="text-text-dark/80 text-lg">
+                            My award-winning projects include a **Water Level Monitoring System** for crucial flood warnings and a **Smart Trash Bin** optimizing municipal waste collection. These solutions demonstrate advanced skills in hardware interfacing (**Arduino**) and secure data transmission to a web dashboard.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <span class="px-3 py-1 bg-accent-primary text-white rounded-full text-xs font-semibold">Arduino</span>
+                            <span class="px-3 py-1 bg-gray-200 text-text-dark rounded-full text-xs font-medium">C/C++</span>
+                            <span class="px-3 py-1 bg-gray-200 text-text-dark rounded-full text-xs font-medium">Sensors</span>
+                            <span class="px-3 py-1 bg-gray-200 text-text-dark rounded-full text-xs font-medium">PHP Integration</span>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact Section -->
+        <section id="contact" class="py-20 md:py-28 border-t border-gray-100">
+            <h2 class="text-4xl font-bold text-center mb-16 text-text-dark">
+                Get In <span class="text-accent-primary">Touch</span>
+            </h2>
+            <div class="max-w-md mx-auto bg-card-bg p-8 rounded-xl shadow-xl border border-gray-200">
+                <p class="text-center text-text-dark/70 mb-8">
+                    I'm currently open to new challenges and collaborations. Drop me a message about a project, a job opportunity, or just to say hello!
+                </p>
+
+                <form id="contactForm" onsubmit="submitForm(event)" class="space-y-4">
+                    <div>
+                        <input type="text" id="name" placeholder="Your Name" required class="block w-full rounded-lg bg-white border border-gray-300 text-text-dark p-3 focus:ring-accent-primary focus:border-accent-primary transition duration-150 placeholder-text-dark/40">
+                    </div>
+                    <div>
+                        <input type="email" id="email" placeholder="Your Email" required class="block w-full rounded-lg bg-white border border-gray-300 text-text-dark p-3 focus:ring-accent-primary focus:border-accent-primary transition duration-150 placeholder-text-dark/40">
+                    </div>
+                    <div>
+                        <textarea id="message" rows="4" placeholder="Your Message" required class="block w-full rounded-lg bg-white border border-gray-300 text-text-dark p-3 focus:ring-accent-primary focus:border-accent-primary transition duration-150 placeholder-text-dark/40"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-accent-primary text-white font-semibold py-3 rounded-lg hover:bg-blue-600 transition duration-300 transform hover:scale-[1.01] shadow-md shadow-accent-primary/30">
+                        Send Message
+                    </button>
+                    <!-- Custom message box for feedback -->
+                    <div id="form-message" class="mt-4 p-3 rounded-lg text-center text-sm hidden"></div>
+                                                </form>
+                <div class="mt-8 text-center">
+                    <p class="text-text-dark/60">Connect:</p>
+                    <div class="flex justify-center space-x-4 mt-3">
+                        <!-- Facebook Icon (Custom) -->
+                        <a href="https://www.facebook.com/francis7897" target="_blank" class="text-text-dark/80 hover:text-accent-primary transition duration-300 transform hover:scale-110">
+                            <img src="icons8-facebook-48.png" alt="Facebook" class="w-7 h-7">
+                        </a>
+                        <!-- Google Account Icon (Custom) -->
+                        <a href="https://www.tiktok.com/@omne77" target="_blank" class="text-text-dark/80 hover:text-accent-primary transition duration-300 transform hover:scale-110">
+                            <img src="icons8-tiktok-48.png" alt="Tiktok" class="w-7 h-7">
+                        </a>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-card-bg py-8 mt-16 border-t border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-text-dark/60 text-sm">
+            <p>&copy; <span id="currentYear"></span> Francis Minguito. All rights reserved.</p>
+            <p class="mt-2">Developed with focus and precision.</p>
+        </div>
+    </footer>
+   <!-- Include EmailJS SDK -->
+<script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script type="text/javascript">
+    (function() {
+        emailjs.init("MagCSf0mUedG1n0CU"); // Replace with your EmailJS Public Key
+    })();
+</script>
+
+<script>
+    function submitForm(event) {
+        event.preventDefault(); // Prevent default form submit
+
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+
+        const msgBox = document.getElementById('form-message');
+        msgBox.classList.remove('hidden', 'bg-green-100', 'text-green-700', 'bg-red-100', 'text-red-700');
+        msgBox.textContent = 'Sending message...';
+        msgBox.classList.add('bg-blue-100', 'text-accent-primary');
+
+        const templateParams = {
+            from_name: name,
+            from_email: email,
+            message: message
+        };
+
+        emailjs.send('service_hbc2vkx', 'template_a6ytcnc', templateParams)
+        .then(function(response) {
+            msgBox.textContent = "Message sent successfully!";
+            msgBox.classList.remove('bg-blue-100', 'text-accent-primary');
+            msgBox.classList.add('bg-green-100', 'text-green-700');
+            document.getElementById('contactForm').reset();
+
+            setTimeout(() => { msgBox.classList.add('hidden'); }, 5000);
+        }, function(error) {
+            msgBox.textContent = "Failed to send message. Try again later.";
+            msgBox.classList.remove('bg-blue-100', 'text-accent-primary');
+            msgBox.classList.add('bg-red-100', 'text-red-700');
+        });
+    }
+</script>
+
+    <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    // JavaScript typing effect function
+    document.addEventListener("DOMContentLoaded", function () {
+        const text = "Full-Stack Developer (1 Year Experience) | PHP, MySQL, & Award-Winning IoT Innovator";
+        const typingElement = document.getElementById('typing-effect');
+        let index = 0;
+        
+        // Typing effect function
+        function typeWriter() {
+            if (index < text.length) {
+                typingElement.innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 100); // Adjust typing speed here (in milliseconds)
+            }
+        }
+
+        // Start typing when the page is ready
+        typeWriter();
+    });
+</script>
+    <!-- your other scripts here -->
+
+<script>
+    // Open popup
+    document.querySelectorAll('.popup-image').forEach(img => {
+        img.addEventListener('click', function () {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+
+            modalImage.src = this.src;
+            modal.classList.remove('hidden');
+        });
+    });
+
+    // Close popup when clicking image or background
+    document.getElementById('imageModal').addEventListener('click', function () {
+        this.classList.add('hidden');
+    });
+</script>
+
+</body>
+</html>
